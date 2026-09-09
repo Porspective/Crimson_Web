@@ -1,33 +1,27 @@
 # Crimson Web
 
-An interactive portfolio homepage for Crimson, built with React, Three.js, GSAP, and Vite.
+The public website for Crimson Web and Porter Robertson: business services, selected work, founder background, and an employer introduction.
 
-## Run locally
+Production: https://crimson-web.com/
 
-```bash
-npm install
-npm run dev
-```
+## Develop
 
-## Production build
+- `npm ci`
+- `npm run dev`
+- `npm run build`
 
-```bash
-npm run build
-npm run preview
-```
+GitHub Pages publishes `dist/` on pushes to `main`. Keep `public/CNAME` in place. The Sites copy uses the same validated static output and `.openai/hosting.json`.
 
-## Included
+## Design and behavior
 
-- Persistent responsive Three.js scene
-- Scroll-pinned process sequence
-- Horizontal desktop work rail with mobile fallback
-- Interactive capabilities and automation sections
-- Responsive navigation and full-screen mobile menu
-- Reduced-motion and reduced-transparency fallbacks
-- Image loading and error states
-- Client-side form validation and completion states
-- Optimized WebP project imagery
+Locally hosted Manrope and Bodoni Moda, existing Crimson artwork and project imagery, responsive editorial layouts, restrained scroll and pointer motion, and a user-controlled motion switch. OS reduced-motion preferences are respected. Navigation, service details, and the inquiry example support keyboard use.
 
-## Before deployment
+The contact form opens a prefilled email draft in the visitor’s email application. It does not submit to a server or claim delivery. A direct email link and copy button are available. No analytics or tracking are installed.
 
-Connect the contact form to the preferred email, CRM, or form endpoint. The current build validates locally and demonstrates the completed interaction states without sending data to an external service.
+## Content
+
+The September 2026 redesign reflects the company’s current free-first service plan: agree a bounded useful deliverable, build it free, and discuss optional ongoing work separately. No hidden subscription or unverified outcome claims.
+
+Founder facts were checked against the current company candidate ledger. Mowday is clearly described as in development. AI-assisted project work is attributed accurately. Public case studies link to existing projects and do not imply a paid engagement or client endorsement.
+
+Do not publish private company plans, application records, account credentials, or personal addresses in this repository.
