@@ -14,7 +14,9 @@ GitHub Pages publishes `dist/` on pushes to `main`. Keep `public/CNAME` in place
 
 ## Design and behavior
 
-Locally hosted Manrope and Bodoni Moda, an original generated crimson-glass hero optimized to WebP, and existing project imagery. The mobile layout puts the artwork between the headline and the invitation. Projects form a swipeable gallery on phones and a three-column layout on desktop. Business and employer details use separate buttons; service explanations and the email-draft form are collapsed by default. Subtle continuous artwork motion has a pause switch and respects OS reduced-motion preferences.
+A fresh direction inspired by the explanatory Mowday animations: locally hosted Bricolage Grotesque and DM Sans, coral/ink/blue/yellow surfaces, and a three-stage animated inquiry example. A customer message arrives, becomes an organized record, and produces a draft for human review. The example is illustrative; it does not collect data or send messages.
+
+The example advances automatically while visible, pauses offscreen or in a background tab, respects reduced-motion preferences, and offers pause and manual step controls. Manual selection shows a completed stage for easy reading. Website projects have previous/next controls. Business and employer introductions share a compact panel. The email-draft form and free-project terms remain collapsed until requested.
 
 The contact form opens a prefilled email draft in the visitor’s email application. It does not submit to a server or claim delivery. A direct email link and copy button are available. No analytics or tracking are installed.
 
