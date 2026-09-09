@@ -1,93 +1,111 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ArrowDown, ArrowRight, List, X, Pause, Play, Check, Copy, EnvelopeSimple, Code, Plus } from '@phosphor-icons/react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import heroImage from './assets/crimson-c-hero.webp';
+import { ArrowUpRight, ArrowRight, ArrowLeft, Pause, Play, Plus, Check, Copy } from '@phosphor-icons/react';
 import cafeImage from './assets/project-cafe-alley.webp';
 import basecampImage from './assets/project-basecamping.webp';
+import heroArtwork from './assets/crimson-glass.webp';
 
-gsap.registerPlugin(ScrollTrigger);
 const email = 'porter.j.robertson@gmail.com';
 const github = 'https://github.com/Porspective';
-const services = [
-  {title:'A website that feels like you.', tag:'WEBSITES & LANDING PAGES', body:'A clear, distinctive home for your business. I design and build around what your customers need to find and do, whether that’s looking at your work, checking your services, or asking for a quote.', items:['Custom design & development','Mobile layouts','Quote & inquiry pages','Launch & handoff']},
-  {title:'Less of the same work. Every day.', tag:'BUSINESS TOOLS & AUTOMATION', body:'Show me the task you keep repeating. We can turn an incoming request into an organized job record, connect information between tools, or make a recurring report easier to prepare. We agree on the steps that still need your review.', items:['Request organization','Reports & dashboards','Connected tools','Review & approval steps']},
-  {title:'Put AI to work on something real.', tag:'PRACTICAL AI & TEAM SETUP', body:'I help you pick one useful place to start, set it up around your actual work, and show your team how to use it. That might be drafting replies, finding answers in your documents, or preparing a daily summary for review.', items:['A focused first use case','Setup in your tools','Hands-on guidance','Clear operating instructions']},
-  {title:'Someone to help after launch.', tag:'ONGOING CARE & IMPROVEMENTS', body:'When a useful first project is working, we can agree on ongoing help: checking it, fixing issues, and making small improvements as your business changes. Scope, response times, and costs are agreed before the work starts.', items:['Monitoring & fixes','Agreed improvement allowance','Team support','Documented handoff']},
+const projects = [
+  { name: 'Café Alley', type: 'Restaurant website', image: cafeImage, url: 'https://porspective.github.io/Cafe_Alley/', className: 'cafe' },
+  { name: 'Base Camping', type: 'Editorial website', image: basecampImage, url: 'https://basecamping.net/', className: 'basecamp' },
+  { name: 'Mowday', type: 'Lawn-care product · in development', url: 'https://porspective.github.io/mowday/', className: 'mowday' },
 ];
-const flow = [
-  {name:'A request comes in', label:'01 / COLLECT', title:'Start with the right details.', text:'A quote page collects the service, location, and a description of the job. Your team gets something useful to work with.', fields:[['Service','Tree trimming'],['Location','Norman, Oklahoma'],['Request','Two trees by the driveway']]},
-  {name:'The details come together', label:'02 / ORGANIZE', title:'Give the request a place.', text:'The approved details become a draft job record. A clear list shows what’s new, what’s missing, and what needs attention.', fields:[['Record','Draft job request'],['Next step','Review photos and access'],['Owner','Assigned team member']]},
-  {name:'Your team reviews', label:'03 / REVIEW', title:'Keep judgment with people.', text:'A person checks the details and any drafted reply before a message goes out or a schedule changes.', fields:[['Reply','Prepared for review'],['Pricing','Set by your team'],['Schedule','Confirmed by your team']]},
-];
-function External({href,children,className=''}) {return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={19} aria-hidden="true"/><span className="sr-only"> (opens in a new tab)</span></a>}
-function ContactForm(){
-  const [draft,setDraft]=useState(false);
-  const [copied,setCopied]=useState(false);
-  const copy=async()=>{try{await navigator.clipboard.writeText(email);setCopied(true)}catch{setCopied(false)}};
-  function submit(e){e.preventDefault();const data=new FormData(e.currentTarget);const subject=`Crimson Web — ${data.get('topic')}`;const body=`Hi Porter,\n\n${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`;window.location.href=`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;setDraft(true)}
-  return <form className="contact-form" onSubmit={submit}>
-    <div className="field-pair"><label>Your name<input name="name" autoComplete="name" required maxLength={120} placeholder="Alex Taylor"/></label><label>Your email<input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="alex@yourbusiness.com"/></label></div>
-    <label>I’m here about<select name="topic" defaultValue="A business project"><option>A business project</option><option>A free first project</option><option>A role on our team</option><option>Something else</option></select></label>
-    <label>What do you have in mind?<textarea name="message" rows={4} required maxLength={1800} placeholder="Tell me about your business, the work you want help with, or the role you’re hiring for."/></label>
-    <button className="button light" type="submit">Open email draft <ArrowUpRight size={20}/></button>
-    <p className="form-note">Opens your email app with your note filled in. You review and send it there.</p>
-    {draft&&<p className="form-status" role="status">Your email app was requested. If it didn’t open, email me directly at the address below. This form has not sent a message.</p>}
-    <div className="direct-contact"><a href={'mailto:'+email}>{email}</a><button type="button" className="copy-button" aria-label="Copy email address" onClick={copy}>{copied?<Check size={19}/>:<Copy size={19}/>}</button><span className="sr-only" role="status">{copied?'Email address copied':''}</span></div>
-  </form>
+function Outside({ href, children, className = '' }) {
+  return <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}<ArrowUpRight size={19} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>;
+}
+function NoteForm() {
+  const [opened, setOpened] = useState(false);
+  function submit(event) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const body = `Hi Porter,\n\n${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`;
+    window.location.href = `mailto:${email}?subject=Let%E2%80%99s%20work%20together&body=${encodeURIComponent(body)}`;
+    setOpened(true);
+  }
+  return <details className="note-form"><summary>Prefer to write a note here?<Plus size={19} /></summary><form onSubmit={submit}>
+    <div className="field-row"><label>Your name<input name="name" autoComplete="name" required maxLength={120} /></label><label>Your email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label></div>
+    <label>What do you have in mind?<textarea name="message" rows={3} required maxLength={1800} /></label>
+    <button className="pill" type="submit">Open email draft <ArrowUpRight size={18} /></button>
+    <p className="form-note">Opens your email app. You review and send it there.</p>
+    {opened && <p className="form-note" role="status">If your email app didn’t open, use the email address above. No message has been sent.</p>}
+  </form></details>;
 }
 export default function App() {
-  const [menu,setMenu]=useState(false);
-  const [paused,setPaused]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [activeFlow,setActiveFlow]=useState(0);
-  const root=useRef(null),art=useRef(null),menuButton=useRef(null);
-  useEffect(()=>{const close=e=>{if(e.key==='Escape'){setMenu(false);menuButton.current?.focus()}};if(menu)window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close)},[menu]);
-  useEffect(()=>{const preference=window.matchMedia('(prefers-reduced-motion: reduce)');const change=()=>setPaused(preference.matches);preference.addEventListener('change',change);return()=>preference.removeEventListener('change',change)},[]);
-  useEffect(()=>{
-    if(paused)return;
-    const ctx=gsap.context(()=>{
-      gsap.from('.hero-content > *',{y:24,opacity:0,duration:1,stagger:.13,ease:'power3.out'});
-      gsap.utils.toArray('[data-reveal]').forEach(el=>{gsap.from(el,{y:30,opacity:0,duration:.85,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 93%',once:true}})});
-      gsap.to('.hero-art img',{yPercent:10,scale:1.07,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
-      gsap.fromTo('.work-image img',{yPercent:-3},{yPercent:3,ease:'none',scrollTrigger:{trigger:'.work-feature',start:'top bottom',end:'bottom top',scrub:1}});
-    },root);
-    return()=>ctx.revert();
-  },[paused]);
-  const move=e=>{if(paused||e.pointerType==='touch'||!art.current)return;const box=e.currentTarget.getBoundingClientRect();art.current.style.setProperty('--rx',`${(e.clientX-box.left-box.width/2)/box.width*2.1}deg`);art.current.style.setProperty('--ry',`${-(e.clientY-box.top-box.height/2)/box.height*2.1}deg`)};
-  const reset=()=>{art.current?.style.setProperty('--rx','0deg');art.current?.style.setProperty('--ry','0deg')};
-  return <div ref={root} className={`site-shell ${paused?'motion-paused':''}`}>
+  const [audience, setAudience] = useState('business');
+  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
+  const [project, setProject] = useState(0);
+  const rail = useRef(null);
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const change = () => setPaused(preference.matches);
+    preference.addEventListener('change', change);
+    return () => preference.removeEventListener('change', change);
+  }, []);
+  const goTo = index => {
+    const next = Math.max(0, Math.min(projects.length - 1, index));
+    const card = rail.current?.children[next];
+    if (card) rail.current.scrollTo({ left: card.offsetLeft - rail.current.firstElementChild.offsetLeft, behavior: paused ? 'instant' : 'smooth' });
+  };
+  const scroll = () => {
+    if (!rail.current) return;
+    const children = [...rail.current.children];
+    const x = rail.current.scrollLeft;
+    const first = children[0].offsetLeft;
+    let nearest = 0;
+    children.forEach((child, index) => { if (Math.abs(child.offsetLeft - first - x) < Math.abs(children[nearest].offsetLeft - first - x)) nearest = index; });
+    setProject(nearest);
+  };
+  const chooseAudience = value => {
+    setAudience(value);
+    if (value === 'employer') document.getElementById('together')?.scrollIntoView({ behavior: paused ? 'instant' : 'smooth' });
+  };
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(email); setCopied(true); setCopyError(false); }
+    catch { setCopyError(true); }
+  };
+  return <div className={`site ${paused ? 'paused' : ''}`}>
     <a className="skip-link" href="#main">Skip to content</a>
-    <header className="site-header">
-      <a className="brand" href="#top" aria-label="Crimson Web home"><span className="brand-symbol">c<span>↗</span></span><span>crimson<span className="brand-web">web</span><i>BY PORTER ROBERTSON</i></span></a>
-      <nav id="navigation" aria-label="Primary navigation" className={menu?'navigation open':'navigation'}>{[['What I do','services'],['Selected work','work'],['About Porter','about'],['For employers','employers']].map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setMenu(false)}>{label}</a>)}</nav>
-      <a className="header-contact" href="#contact">Let’s talk <ArrowUpRight size={18}/></a>
-      <button ref={menuButton} className="menu-toggle" aria-label={menu?'Close navigation':'Open navigation'} aria-controls="navigation" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X size={25}/>:<List size={25}/>}</button>
+    <header className="header">
+      <a className="wordmark" href="#top" aria-label="Crimson Web home">crimson<span>web</span></a>
+      <nav aria-label="Primary navigation"><a href="#work">Work</a><a href="#together">About</a><a className="nav-contact" href="#contact">Say hello <ArrowUpRight size={17} /></a></nav>
     </header>
     <main id="main">
-      <section className="hero" id="top" onPointerMove={move} onPointerLeave={reset}>
-        <div ref={art} className="hero-art" aria-hidden="true"><img src={heroImage} alt="" fetchPriority="high" width="1672" height="941"/></div>
-        <div className="hero-content"><p className="eyebrow"><span className="status-dot"/> INDEPENDENT BUILDER · OKLAHOMA</p><h1>Good work.<br/>A better <em>way.</em></h1><p className="hero-description">Distinctive websites. Useful business tools.<br/>Built by someone who gets small business.</p><div className="hero-actions"><a className="button light" href="#services">Find your next step <ArrowUpRight size={21}/></a><a className="hero-secondary" href="#employers">Looking to hire? <ArrowRight size={18}/></a></div></div>
-        <span className="hero-side-note" aria-hidden="true">THOUGHTFULLY MADE. PERSONALLY BUILT.</span>
-        <div className="hero-bottom"><span>CRIMSON WEB / DESIGN + DEVELOPMENT + PRACTICAL AI</span><a href="#services">A little further down <ArrowDown size={17}/></a><button className="motion-control" onClick={()=>setPaused(!paused)} aria-label={paused?'Enable animation':'Pause animation'} aria-pressed={paused}>{paused?<Play size={14}/>:<Pause size={14}/>}<span>{paused?'Motion off':'Motion on'}</span></button></div>
+      <section className="hero" id="top">
+        <div className="hero-copy"><p className="eyebrow"><span className="red-dot" /> INDEPENDENT BY DESIGN. OKLAHOMA BY HEART.</p>
+          <h1>Looks good.<br /><em>Works harder.</em></h1>
+          <p className="hero-description">Websites with character.<br />Tools that make work easier.</p>
+          <a className="pill primary" href="#work">See what I’m building <ArrowUpRight size={20} /></a>
+        </div>
+        <div className="hero-visual"><img src={heroArtwork} width="1086" height="1448" alt="" className="hero-sculpture" fetchPriority="high" /><span className="art-caption">A SMALL STUDIO WITH A HANDS-ON APPROACH.</span></div>
+        <div className="hero-foot"><span>DESIGN. BUILD. MAKE IT USEFUL.</span><button className="motion-switch" type="button" onClick={() => setPaused(!paused)} aria-pressed={paused} aria-label={paused ? 'Enable animation' : 'Pause animation'}>{paused ? <Play size={14} /> : <Pause size={14} />}<span>{paused ? 'Motion off' : 'Motion on'}</span></button></div>
       </section>
-      <section className="intro section" id="services">
-        <div className="section-heading"><p className="eyebrow">01 / BUILT AROUND YOUR BUSINESS</p><span className="section-note">One person. From first idea to finished work.</span></div>
-        <div className="intro-grid"><h2 data-reveal>A sharper presence.<br/><em>A lighter workload.</em></h2><div className="intro-copy" data-reveal><p>I’m Porter. I’m building Crimson Web here in Oklahoma. I make websites and practical tools for the work that happens behind them.</p><p>Maybe you need a better quote page. Maybe you’re tired of moving the same information between three places. We start with the real job, then build what helps.</p></div></div>
-        <div className="service-list">{services.map((s,i)=><details className="service" key={s.title} open={i===0?true:undefined}><summary><span className="service-num">0{i+1}</span><div><span className="service-tag">{s.tag}</span><h3>{s.title}</h3></div><Plus className="service-plus" size={26}/></summary><div className="service-body"><p>{s.body}</p><ul>{s.items.map(item=><li key={item}>{item}</li>)}</ul></div></details>)}</div>
+      <section className="work-section" id="work">
+        <div className="section-top"><p className="eyebrow">A FEW THINGS I’VE BUILT</p><span className="count"><span className="count-mobile">0{project + 1} / 03</span><span className="count-desktop">03 PROJECTS</span></span></div>
+        <div className="work-heading"><h2>Less talk.<br /><em>More show.</em></h2><div className="rail-controls"><button onClick={() => goTo(project - 1)} disabled={project === 0} aria-label="Previous project"><ArrowLeft size={22} /></button><button onClick={() => goTo(project + 1)} disabled={project === projects.length - 1} aria-label="Next project"><ArrowRight size={22} /></button></div></div>
+        <div ref={rail} className="project-rail" onScroll={scroll} aria-label="Selected projects">
+          {projects.map((p, i) => <article className={`project ${p.className}`} key={p.name}>
+            <a className="project-picture" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`Explore ${p.name} project in a new tab`}>
+              {p.image ? <div className="project-browser"><span className="browser-top"><i /><i /><i /></span><img src={p.image} alt={`${p.name} website project`} width="1125" height="633" loading="lazy" /></div> : <div className="mowday-logo">mowday<span>Less desk.<br />More daylight.</span><small>PRODUCT IN DEVELOPMENT</small></div>}
+              <span className="project-circle"><ArrowUpRight size={24} /></span>
+            </a>
+            <div className="project-label"><div><h3>{p.name}</h3><p>{p.type}</p></div><span>0{i + 1}</span></div>
+          </article>)}
+        </div>
+        <div className="work-bottom"><p>Direction, AI-assisted development, and launch.</p><Outside href={github} className="simple-link">More on GitHub</Outside></div>
       </section>
-      <section className="free-section section" aria-labelledby="free-title"><div className="free-mark" aria-hidden="true">A good<br/><em>place to start.</em><span>↗</span></div><div className="free-copy" data-reveal><p className="eyebrow">LET’S START SMALL</p><h2 id="free-title">The first useful thing?<br/><em>I’ll build it free.</em></h2><p>I’m getting Crimson Web off the ground. Let’s find one small website, page, or repeat task I can improve for your business, agree on the scope, and make it work.</p><p className="fine-print">We agree on the finish line and any outside costs before work starts. Ongoing help is optional and priced separately. There’s no automatic subscription.</p><a className="button dark" href={'mailto:'+email+'?subject=A%20free%20first%20project'}>Tell me what you need <ArrowUpRight size={20}/></a></div></section>
-      <section className="work-section section" id="work"><div className="section-heading"><p className="eyebrow">02 / SELECTED WORK</p><External href={github} className="small-link">Explore the code</External></div><div className="work-intro" data-reveal><h2>Ideas, made <em>real.</em></h2><p>Website projects, working tools, and a product in progress.<br/>A closer look at how I think and what I build.</p></div>
-        <article className="work-feature" data-reveal><a href="https://porspective.github.io/Cafe_Alley/" target="_blank" rel="noopener noreferrer" className="work-image" aria-label="Explore Café Alley website project in a new tab"><div className="window-bar"><span/><span/><span/><small>CAFÉ ALLEY / WEBSITE PROJECT</small></div><img src={cafeImage} alt="Café Alley website featuring its brick storefront, restaurant sign, and bold gold typography" loading="lazy" width="1125" height="633"/><span className="project-open"><ArrowUpRight size={25}/></span></a><div className="work-feature-copy"><p className="eyebrow">01 — HOSPITALITY / WEB DESIGN</p><h3>Café Alley</h3><p>A website project for an Ardmore restaurant, built around the character of the place and the things a guest comes looking for.</p><div className="project-facts"><div><span>THE FOCUS</span><p>Local identity. A clear mobile experience.</p></div><div><span>MY ROLE</span><p>Direction, AI-assisted build, and launch.</p></div></div><External href="https://porspective.github.io/Cafe_Alley/" className="text-link">Explore the website</External></div></article>
-        <div className="project-grid"><article className="project-card" data-reveal><a className="fleet-cover" href={github+'/ai-ops-fleet'} target="_blank" rel="noopener noreferrer" aria-label="Explore AI Ops Fleet source code in a new tab"><div className="cover-label"><span>AI OPS FLEET</span><ArrowUpRight size={23}/></div><div className="fleet-map" aria-hidden="true"><div className="fleet-node">Scheduled work</div><div className="map-connector"/><div className="fleet-row"><div>Prepare</div><span>→</span><div>Check</div><span>→</span><div>Review</div></div><div className="map-connector"/><div className="fleet-node final-node">A useful daily briefing</div></div><span className="cover-caption">DESIGNED & OPERATED BY PORTER</span></a><div className="project-card-copy"><p className="eyebrow">02 — BUSINESS OPERATIONS / WORKING REFERENCE</p><h3>The back office I built for myself.</h3><p>Scheduled research, briefings, and checks across two computers. I designed and operate it, with AI-assisted implementation. The public repository shares sanitized scripts and documentation.</p><External href={github+'/ai-ops-fleet'} className="small-link">See how it works</External></div></article>
-        <article className="project-card" data-reveal><a className="mowday-cover" href="https://porspective.github.io/mowday/" target="_blank" rel="noopener noreferrer" aria-label="Explore Mowday project in a new tab"><div className="cover-label"><span>PRODUCT IN DEVELOPMENT</span><ArrowUpRight size={23}/></div><div className="mowday-wordmark">mowday<span>Less desk.<br/>More daylight.</span></div><span className="cover-caption">FOR THE PEOPLE WHO KEEP THINGS GROWING</span></a><div className="project-card-copy"><p className="eyebrow">03 — LAWN CARE / PRODUCT DEVELOPMENT</p><h3>Mowday. Built around the workday.</h3><p>A project for small lawn crews. The landing page is live; the scheduling core is in development. The goal: bring recurring jobs, route order, and rain changes into one place.</p><External href="https://porspective.github.io/mowday/" className="small-link">Explore the project</External></div></article></div>
-        <a className="more-work" href="https://basecamping.net/" target="_blank" rel="noopener noreferrer"><img src={basecampImage} alt="Base Camping editorial website project" loading="lazy" width="1125" height="633"/><span><small>ALSO FROM MY WORKBENCH</small><strong>Base Camping</strong><span>An editorial website for a new chapter of life.</span></span><ArrowUpRight size={28}/></a>
+      <section className="together" id="together">
+        <p className="eyebrow">THE PERSON BEHIND CRIMSON WEB</p>
+        <div className="together-grid"><div className="intro"><h2>Small studio.<br /><em>That’s me.</em></h2><p>I’m Porter Robertson, a builder in Norman, Oklahoma. I’ve run a small business and worked on a production floor. I bring that hands-on thinking to the things I build.</p><Outside href="https://www.linkedin.com/in/porter-robertson-57b9b4326" className="simple-link">Meet me on LinkedIn</Outside></div>
+        <div className="audience-card"><div className="audience-picker" role="group" aria-label="Choose what you’re here for"><button aria-pressed={audience === 'business'} onClick={() => setAudience('business')}>For your business</button><button aria-pressed={audience === 'employer'} onClick={() => setAudience('employer')}>For your team</button></div>
+          {audience === 'business' ? <div className="audience-content" key="business"><h3>Make the next step easier.</h3><div className="service-lines"><details><summary>Websites with character <Plus size={18} /></summary><p>Custom sites, landing pages, and quote forms. Designed for your business and the people using them.</p></details><details><summary>Useful tools & practical AI <Plus size={18} /></summary><p>Organize incoming requests, connect your tools, or simplify a repeat task. Start with one clear use case and keep your team in control.</p></details><details><summary>Help after launch <Plus size={18} /></summary><p>Optional care, fixes, and small improvements, with scope and costs agreed together.</p></details></div><div className="free-offer"><span className="offer-symbol">↗</span><p><strong>The first useful thing is on me.</strong>Let’s agree on one small project I can build free.</p></div><details className="offer-details"><summary>A little more about the free project</summary><p>We agree on scope and any outside costs first. Ongoing support is optional and priced separately. There’s no automatic subscription.</p></details><a className="simple-link" href={'mailto:' + email + '?subject=A%20free%20first%20project'}>Tell me what you need <ArrowUpRight size={19} /></a></div> : <div className="audience-content" key="employer"><h3>A builder on your side.</h3><p>I’m open to full-time work in implementation, operations, support, and applied AI.</p><p>I design, direct AI-assisted development, and test the result. My public operations project shows how I put that into practice.</p><Outside href={github + '/ai-ops-fleet'} className="proof-link">Explore my operations project <ArrowRight size={18} /></Outside><p className="education">Accounting & Finance at the University of Oklahoma. Expected May 2027. Online classes; available full-time.</p><a className="simple-link" href={'mailto:' + email + '?subject=Let%E2%80%99s%20talk%20about%20a%20role'}>Talk about a role <ArrowUpRight size={19} /></a></div>}
+        </div></div>
       </section>
-      <section className="process-section section" id="process"><div className="section-heading"><p className="eyebrow">03 / THE WORK BEHIND THE WEBSITE</p><span className="section-note">Small improvements. Clear handoffs.</span></div><div className="process-grid"><div className="process-copy" data-reveal><h2>From “I do this<br/>every day” to<br/><em>“that’s handled.”</em></h2><p>Useful software starts with understanding what people actually do. Here’s one way an incoming quote request could move through a business.</p><div className="flow-steps" aria-label="Explore the example inquiry flow">{flow.map((f,i)=><button key={f.name} aria-pressed={activeFlow===i} onClick={()=>setActiveFlow(i)} className={activeFlow===i?'active':''}><span>0{i+1}</span>{f.name}<ArrowRight size={18}/></button>)}</div></div><div className="flow-panel" data-reveal><div className="flow-panel-heading"><span className="eyebrow">EXAMPLE INQUIRY FLOW</span><span className="example-label">Illustration</span></div><div className="flow-content" key={activeFlow}><span className="flow-index">{flow[activeFlow].label}</span><h3>{flow[activeFlow].title}</h3><div className="example-record">{flow[activeFlow].fields.map(([label,value])=><div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div><p>{flow[activeFlow].text}</p></div><div className="flow-panel-footer"><span className="status-dot"/> BUILT AROUND YOUR TEAM’S DECISIONS</div></div></div></section>
-      <section className="about-section section" id="about"><div className="section-heading"><p className="eyebrow">04 / THE PERSON BEHIND THE WORK</p><span className="section-note">Norman, Oklahoma · Working wherever you are</span></div><div className="about-grid"><div className="about-title" data-reveal><h2>A builder.<br/>A business mind.<br/><em>Hi, I’m Porter.</em></h2><p className="personal-line">I like figuring things out.<br/>Even more, I like making them useful.</p></div><div className="about-copy" data-reveal><p>I’ve run an e-commerce business, worked on a food-production floor, and helped people learn the job. That background shapes how I build: start with the work, understand the details, and make the next step easier.</p><p>Now I’m building Crimson Web, designing websites and putting practical AI tools to work. I direct the design and implementation, test what comes back, and stay responsible for the result.</p><p>I’m also studying Accounting and Finance at the University of Oklahoma, with graduation expected in May 2027. My classes are online, and I’m available for full-time work.</p><div className="about-links"><External href="https://www.linkedin.com/in/porter-robertson-57b9b4326" className="small-link">LinkedIn</External><External href={github} className="small-link">GitHub</External><a href={'mailto:'+email} className="small-link">Email me <ArrowUpRight size={18}/></a></div></div></div>
-        <div className="background-strip"><div><span>BUSINESS</span><p>E-commerce, customer service,<br/>pricing, and operations.</p></div><div><span>BUILDING</span><p>Websites, connected tools,<br/>and AI-assisted development.</p></div><div><span>PEOPLE</span><p>Hands-on training,<br/>clear instructions, and support.</p></div></div>
+      <section className="contact" id="contact"><div className="contact-top"><p className="eyebrow">GOOD THINGS START WITH A HELLO.</p><span>OKLAHOMA ↗ EVERYWHERE</span></div><a className="contact-title" href={'mailto:' + email}>Have something<br /><em>in mind?</em><span className="contact-arrow"><ArrowUpRight weight="light" /></span></a><div className="email-row"><a href={'mailto:' + email}>{email}</a><button onClick={copy} aria-label="Copy email address">{copied ? <Check size={21} /> : <Copy size={21} />}</button></div><p className="sr-only" role="status">{copied ? 'Email address copied.' : copyError ? 'Please select the email address to copy it.' : ''}</p><NoteForm />
+        <footer><a className="wordmark" href="#top">crimson<span>web</span></a><span>Porter Robertson · {new Date().getFullYear()}</span><button onClick={() => chooseAudience('employer')}>Hiring? <ArrowUpRight size={16} /></button></footer>
       </section>
-      <section className="employers-section section" id="employers"><div className="employer-heading" data-reveal><p className="eyebrow">FOR THE TEAM LOOKING FOR A BUILDER</p><h2>Put me to work<br/><em>on your side.</em></h2><p>I’m open to full-time roles where business understanding and hands-on technical work meet. Implementation, support, operations, and applied AI are a natural fit.</p><a className="button dark" href={'mailto:'+email+'?subject=Let%E2%80%99s%20talk%20about%20a%20role'}>Talk about a role <ArrowUpRight size={20}/></a></div><div className="employer-evidence" data-reveal><div className="evidence-heading"><Code size={24}/><span>WHAT I BRING TO A TEAM</span></div><article><span>01</span><div><h3>I can follow a problem into the details.</h3><p>From the person using a tool to the steps underneath it. My projects include web interfaces, scheduled jobs, integrations, and operating instructions.</p></div></article><article><span>02</span><div><h3>I build with AI, and own the result.</h3><p>I’ve used language models in my work since December 2022. My public projects show the decisions, implementation, and practical checks behind the output.</p></div></article><article><span>03</span><div><h3>I understand the business around it.</h3><p>Production work, customer service, running a small venture, and an accounting and finance education give me more than a screen-level view.</p></div></article><div className="skills"><span>Python</span><span>SQL</span><span>React & TypeScript</span><span>Excel</span><span>n8n & Zapier</span><span>Supabase</span></div><External href={github+'/ai-ops-fleet'} className="small-link">Start with a working example</External></div></section>
-      <section className="contact section" id="contact"><div className="contact-grid"><div className="contact-copy" data-reveal><p className="eyebrow">05 / YOUR NEXT GOOD IDEA</p><h2>Let’s make<br/>something<br/><em>useful.</em></h2><p>A better website. A repeat task worth fixing.<br/>A place on your team. Tell me about it.</p><a href={'mailto:'+email} className="contact-direct"><EnvelopeSimple size={20}/> You’ll be talking directly with me.</a></div><ContactForm/></div><footer><a className="footer-brand" href="#top">crimson<span>web</span><ArrowUpRight size={32}/></a><div className="footer-meta"><span>© {new Date().getFullYear()} Crimson Web · Porter Robertson</span><span>Made in Oklahoma.</span><a href="#top">Back to top ↑</a></div></footer></section>
     </main>
-  </div>
+  </div>;
 }

@@ -14,7 +14,7 @@ GitHub Pages publishes `dist/` on pushes to `main`. Keep `public/CNAME` in place
 
 ## Design and behavior
 
-Locally hosted Manrope and Bodoni Moda, existing Crimson artwork and project imagery, responsive editorial layouts, restrained scroll and pointer motion, and a user-controlled motion switch. OS reduced-motion preferences are respected. Navigation, service details, and the inquiry example support keyboard use.
+Locally hosted Manrope and Bodoni Moda, an original generated crimson-glass hero optimized to WebP, and existing project imagery. The mobile layout puts the artwork between the headline and the invitation. Projects form a swipeable gallery on phones and a three-column layout on desktop. Business and employer details use separate buttons; service explanations and the email-draft form are collapsed by default. Subtle continuous artwork motion has a pause switch and respects OS reduced-motion preferences.
 
 The contact form opens a prefilled email draft in the visitor’s email application. It does not submit to a server or claim delivery. A direct email link and copy button are available. No analytics or tracking are installed.
 
