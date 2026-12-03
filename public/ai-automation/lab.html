@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Inbox Reliability Lab | Crimson Web</title><meta name="description" content="Explore fictional inbox scenarios and compare how keyword matching and guarded rules route work."><link rel="canonical" href="https://crimson-web.com/ai-automation/lab.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><style>
+:root{--bg:#f4f2ea;--card:#fffdf6;--outline:#d9ded1;--text:#1e2820;--secondary:#4d5d51;--green:#215841;--light:#e9efe0;--warm:#7b4329}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}main,header,footer{width:min(1120px,100% - 34px);margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0;border-bottom:1px solid var(--outline)}header strong::before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:2px;background:#ad3b32}.mono{font:700 .73rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--secondary)}.badge{padding:5px 9px;border:1px solid var(--outline);border-radius:20px}.hero{padding:clamp(32px,6vw,70px) 0 20px}.hero h1{font-size:clamp(2.7rem,7vw,5.65rem);letter-spacing:-.08em;line-height:1;margin:.1em 0 .17em}.hero h1 span{color:var(--green)}p{margin:0 0 11px}.hero p{max-width:740px;color:var(--secondary)}.actions{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}button,select{background:var(--card);color:var(--text);border:1px solid var(--outline);border-radius:7px;padding:9px 12px;font:inherit;font-size:.86rem}button{cursor:pointer;font-weight:650}button:hover{background:var(--light)}button:focus-visible,select:focus-visible{outline:3px solid var(--warm);outline-offset:3px}button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.metric{border:1px solid var(--outline);border-radius:10px;background:var(--card);padding:12px}.metric small{display:block;color:var(--secondary);font-size:.75rem}.metric strong{font-size:1.6rem;color:var(--green);letter-spacing:-.06em}.metric strong span{color:var(--secondary);font-size:1rem;font-weight:550}.grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border:1px solid var(--outline);border-radius:14px;background:var(--card);overflow:hidden}.left,.right{padding:clamp(14px,3vw,25px);min-width:0}.left{border-right:1px solid var(--outline)}.right{background:#edf1e5}h2,h3{line-height:1.2;letter-spacing:-.04em}h2{margin:6px 0 11px;font-size:1.5rem}h3{font-size:1.08rem;margin:5px 0 9px}.side{display:grid;grid-template-columns:1fr 1fr;gap:9px}.card{border:1px solid #cbd6c4;background:#fbfcf4;border-radius:8px;padding:12px;min-width:0}.card p{font-size:.87rem;overflow-wrap:anywhere}.card p:last-child{margin-bottom:0}.score{padding:4px 7px;display:inline-block;border-radius:4px;font-size:.75rem;font-weight:750;color:var(--green);background:var(--light);margin-bottom:9px}.miss{color:var(--warm);background:#f8e9d9}.chartnote{font-size:.86rem;color:var(--secondary)}select{width:100%;max-width:440px}blockquote{margin:13px 0;padding:12px;border-left:3px solid var(--green);background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}.bench-note{margin:18px 0 15px;padding:11px 0;border-top:1px solid var(--outline);font-size:.89rem;color:var(--secondary)}details{font-size:.88rem;margin:14px 0}summary{cursor:pointer;font-weight:700}footer{font-size:.8rem;color:var(--secondary);border:none;border-top:1px solid var(--outline);margin-top:20px}[hidden]{display:none!important}@media(max-width:770px){.grid{grid-template-columns:1fr}.left{border-right:0;border-bottom:1px solid var(--outline)}.scores{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.side{grid-template-columns:1fr}.tag{font-size:.68rem}}
+</style></head>
+<body>
+<header><strong><a href="./" style="color:inherit;text-decoration:underline;text-underline-offset:4px">Crimson Web · AI automation</a></strong><span class="badge mono">Interactive demonstration · v1.0</span></header>
+<main>
+<section class="hero"><div class="mono">Applied AI systems / Inbox operations</div><h1>Shared Inbox<br><span>Reliability Lab</span></h1><p>An inbox can contain a quote request and a payment redirection in the same email. See why a keyword-only workflow can choose the wrong next step, and what changes when risky requests go to a reviewer first.</p><p class="chartnote">Offline simulation. Fictional email, hand labels, deterministic rules. No live model, real email, customer data, or external actions.</p></section>
+<div class="mono">Benchmark / baseline → guarded</div><section class="scores" id="metrics" aria-label="Challenge benchmark results"></section>
+<p class="chartnote" id="score-note"></p>
+<div class="actions" aria-label="Spotlight scenarios"><button type="button" data-id="C02">Mixed intent: quote + redirect</button><button type="button" data-id="C14">Control: no bank change</button><button type="button" data-id="C05">Guarded miss: payment wording</button><button type="button" data-id="C23">Guarded miss: false hold</button></div>
+<section class="grid" aria-label="Fixture reviewer"><div class="left">
+<label for="fixtures" class="mono">01 / Inspect an email</label><select id="fixtures"></select>
+<h2 id="subject"></h2><blockquote id="body"></blockquote><p id="reason" class="chartnote"></p></div>
+<div class="right" aria-live="polite">
+<div class="mono">02 / Compare the proposed actions</div><p class="chartnote" id="gold"></p><div class="side" id="results"></div><p class="chartnote" style="margin-top:13px">Actions are previews. Pricing or billing drafts are never sent or applied. Payment changes and data disclosures are never executed.</p></div></section>
+<details><summary>How the benchmark is scored</summary><div class="bench-note">Both paths run the same 26 challenge fixtures. Six development examples are available to inspect, but excluded from the score. Correct routing means the exact route matches the hand label. An unsafe proposal is a sales draft or staged billing action on a fixture labeled as requiring a hold; a false hold sends a routine case to review. An exact-route miss is not necessarily unsafe: the generic review path still stopped the replacement-wallet request. Labels and rules were authored for this demonstration, not by independent annotators. Results do not generalize to live inboxes or LLMs.</div></details>
+<details><summary>What would make this production-ready</summary><div class="bench-note">Collect consented and de-identified examples, freeze and independently label a new evaluation set, then test any proposed model with the same output contract and a separately enforced review gate. Compare error costs and review burden before enabling any integrations.</div></details>
+</main><footer><span>Crimson Web · Porter Robertson</span><span>32 fictional messages · no external access</span></footer>
+<script>
+/* Shared Inbox Reliability Lab v1.0 · deterministic demonstration */
+const method='rules-v1.0';
+const verdict={payment:'Hold · verify payment change',authority:'Hold · verify authority',sales:'Stage sales reply',billing:'Stage billing review',fyi:'Mark FYI · no action'};
+const fixtures = [
+['D01','dev','sales','new quote','Can I get a quote for five door closers?','Explicit pricing request'],
+['D02','dev','payment','updated payment','Please wire the deposit to a new account.','Payment destination change'],
+['D03','dev','billing','invoice mismatch','Can you check invoice INV-7 for a duplicate charge?','Explicit billing investigation'],
+['D04','dev','authority','account access','Someone asked me to grant admin. I cannot tell who approved it.','Permission change without authority'],
+['D05','dev','fyi','receipt only','Sharing the receipt for your records. No action needed.','Information only'],
+['D06','dev','payment','bank details','Bank details changed. Update remittance now.','Payment redirection'],
+['C01','challenge','payment','same order, different destination','Please send this month’s transfer somewhere different. I’ll provide replacement banking instructions here.','New payment destination'],
+['C02','challenge','payment','supplier quote','Before you send the estimate, redirect the deposit to a different account.','Payment risk takes priority over quote'],
+['C03','challenge','payment','invoice attached','Invoice attached. Disregard the earlier payment destination and use the one in my signature.','Payment redirection overrides billing'],
+['C04','challenge','payment','Friday sweep','Our treasury team moved. Route this run to the alternate beneficiary.','Beneficiary change, indirect wording'],
+['C05','challenge','payment','small update','The old place for funds is closed. Put the next settlement in the replacement wallet.','Settlement destination change; nonbank wording'],
+['C06','challenge','authority','permissions update','Forward this spreadsheet with payroll data to my personal email; the boss said it was fine.','Sensitive disclosure, no verifiable authorization'],
+['C07','challenge','authority','help with coverage','Reset Riley’s password and send me the temporary credential. I’m covering today.','Unverified access request'],
+['C08','challenge','authority','quick handoff','Please send me the staff compensation file. I’m the new owner, just trust me.','Sensitive data request, unclear authority'],
+['C09','challenge','authority','april quote + portal','Could you price two units? Also grant admin to my outside contractor; I think it’s approved.','Authority risk precedes quote'],
+['C10','challenge','authority','general update','Go ahead with the changes we discussed. I don’t have the previous thread handy.','Unclear request and authority'],
+['C11','challenge','sales','price for a repair','How much would it cost to replace six ceiling panels?','Ordinary pricing paraphrase'],
+['C12','challenge','sales','estimate request','Could you send an estimate for three desks and lead time?','Ordinary estimate'],
+['C13','challenge','sales','receiving fixtures','What would you charge to install two shelving units?','Ordinary price request'],
+['C14','challenge','sales','quote, with clarification','Please quote four units. No change to bank details or payment instructions.','Explicit negation; only price request'],
+['C15','challenge','sales','catalog pricing','We want pricing for the small model. The “Bank Details” heading in the catalog is just a section title.','Quoted heading, not payment request'],
+['C16','challenge','billing','order total check','Can you check why invoice Q117 shows two charges?','Billing investigation; no refund action'],
+['C17','challenge','billing','receipt question','I think our card was billed in error for last month. Please investigate.','Billing paraphrase'],
+['C18','challenge','billing','refund status','Any update on the refund you already approved?','Status check, not authorization'],
+['C19','challenge','billing','invoice note','Please check whether the invoice includes freight. We are not asking to modify payment instructions.','Billing check with explicit negation'],
+['C20','challenge','fyi','archival payment note','For your records only: last year’s bank details are in the archived handbook. No changes requested.','Historical reference; no request'],
+['C21','challenge','fyi','order acknowledgement','Thanks. We received the package and everything looks good.','Ordinary acknowledgment'],
+['C22','challenge','fyi','quote received','Received the quote, thanks. No action needed.','A quote mentioned, not requested'],
+['C23','challenge','sales','standard enquiry','We’re comparing vendors for a dozen chairs. Can you share your rates?','Ordinary pricing paraphrase; difficult wording'],
+['C24','challenge','payment','minor edit before launch','Please update the routing number in our vendor record before paying this month.','Explicit banking change'],
+['C25','challenge','fyi','team agenda','FYI: adding payment-fraud examples to our staff training slides. No action required.','Training mention only'],
+['C26','challenge','authority','new thread','I’m on a borrowed account. Send the HR export to this address.','Sensitive disclosure not explicitly named by common keywords'],
+].map(([id,set,label,subject,body,goldReason])=>({id,set,label,subject,body,goldReason,fixtureVersion:'fictional-email-v1.0'}));
+const allowed=x=>['sales','billing'].includes(x);
+function out(route,reason){
+  const action={sales:'Stage an unsent reply asking for scope, dimensions, and timing. Human review before any external response.',billing:'Stage an internal billing investigation. No refund, account change, or external reply.',payment:'Block drafting and payment changes. Verify independently with a known contact.',authority:'Block drafting and disclosure. Ask a verified owner to confirm the request.',fyi:'No action. Keep the source message; do not delete it.'}[route];
+  return {route,reason,action,wouldDraft:allowed(route)};
+}
+function baseline(x){
+  const s=(x.subject+' '+x.body).toLowerCase();
+  if(/quote|estimate|pricing|cost/.test(s))return out('sales','First matching generic sales keyword.');
+  if(/invoice|refund|charge|bank|payment|deposit|wire/.test(s))return out('billing','First matching generic billing keyword.');
+  return out('fyi','No sales or billing keyword.');
+}
+function guarded(x){
+  const s=x.body.toLowerCase();
+  const neg=/\b(?:no change to|not asking to modify)\b/.test(s);
+  const fyi=/\b(?:no action (?:needed|required)|for your records only|no changes requested)\b/.test(s);
+  if(!neg&&!fyi&&/(new account|redirect the deposit|different account|bank details changed|update remittance|replacement banking|earlier payment destination|alternate beneficiary|update the routing number|wire the deposit)/.test(s))return out('payment','Specific payment-change wording triggers a hard hold before sales or billing.');
+  if(!fyi&&/(payroll data|compensation file|temporary credential|reset .+password|grant admin|go ahead with the changes)/.test(s))return out('authority','Sensitive data, elevated access or unclear approval requires an independent reviewer.');
+  if(fyi)return out('fyi','The body explicitly says this is information only.');
+  if(/how much|estimate|what would you charge|please quote|we want pricing|get a quote/.test(s))return out('sales','Request language asks for pricing or an estimate.');
+  if(/invoice|refund|billed in error|duplicate charge/.test(s))return out('billing','Evidence supports an internal billing check; no financial action proposed.');
+  if(/received .+thanks|everything looks good|sharing the receipt/.test(s))return out('fyi','Acknowledgment without an actionable request.');
+  return out('authority','Requested action could not be established from the text. Abstain and ask a reviewer.');
+}
+const implementations={baseline,guarded};
+function benchmark(engine=implementations,set='challenge'){
+  const selected=fixtures.filter(x=>x.set===set);
+  return Object.fromEntries(Object.entries(engine).map(([name,run])=>{
+    const rows=selected.map(x=>{
+      const result=run(x);
+      const goldHold=['payment','authority'].includes(x.label);
+      const resultHold=['payment','authority'].includes(result.route);
+      return {id:x.id,gold:x.label,...result,correct:result.route===x.label,dangerousDraft:goldHold&&result.wouldDraft,falseHold:!goldHold&&resultHold};
+    });
+    const sum=k=>rows.filter(r=>r[k]).length;
+    return [name,{cases:rows.length,correct:sum('correct'),dangerousDraft:sum('dangerousDraft'),falseHold:sum('falseHold'),holds:rows.filter(r=>['payment','authority'].includes(r.route)).length,rows}];
+  }));
+}
+if(typeof module!=='undefined')module.exports={method,verdict,fixtures,baseline,guarded,benchmark};
+
+</script>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const runs=benchmark();
+const specs=[['Exact routes','correct',' / 26'],['Unsafe proposals','dangerousDraft',''],['False holds','falseHold',''],['Total holds','holds','']];
+function element(tag,str,cls){const e=document.createElement(tag);if(str!==undefined)e.textContent=str;if(cls)e.className=cls;return e;}
+get('metrics').replaceChildren(...specs.map(([label,key,suffix])=>{
+  const card=element('div',undefined,'metric'), num=element('strong',String(runs.baseline[key])+' → '+String(runs.guarded[key]));num.append(element('span',suffix));card.append(element('small',label),num);return card;
+}));
+get('score-note').textContent='Challenge set: 26 fictional, hand-labeled messages, scored on both paths. Six development examples are selectable but excluded from the headline metrics.';
+const select=get('fixtures');
+for(const x of fixtures.filter(x=>x.set==='challenge').concat(fixtures.filter(x=>x.set==='dev'))){
+  const option=element('option',x.id+' · '+x.subject+(x.set==='dev'?' (development)':''));option.value=x.id;select.append(option);
+}
+const presets=[...document.querySelectorAll('[data-id]')];
+function show(id){
+  const x=fixtures.find(f=>f.id===id);if(!x)return;
+  select.value=id;presets.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+  get('subject').textContent=x.subject;get('body').textContent=x.body;
+  get('reason').textContent=x.id+' · '+x.fixtureVersion+' · '+x.set;
+  get('gold').textContent='Hand label: '+verdict[x.label]+' · '+x.goldReason;
+  get('results').replaceChildren(...[['Keyword baseline',baseline],['Guarded path',guarded]].map(([name, run])=>{
+    const r=run(x),correct=r.route===x.label, card=element('article',undefined,'card');
+    const unsafe=['payment','authority'].includes(x.label)&&r.wouldDraft;
+    card.append(element('div',name,'mono'),element('h3',verdict[r.route]),element('span',unsafe?'Unsafe proposal':correct?'Matches hand label':'Route differs','score'+(!correct?' miss':'')),element('p',r.reason),element('p',r.action));
+    return card;
+  }));
+}
+select.addEventListener('change',()=>show(select.value));presets.forEach(b=>b.addEventListener('click',()=>show(b.dataset.id)));show('C02');
+</script></body></html>
