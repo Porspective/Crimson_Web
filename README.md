@@ -10,6 +10,8 @@ Production: https://crimson-web.com/
 - `npm run dev`
 - `npm run build`
 
+Dev and preview listen on `127.0.0.1` by default. For an intentional test on a trusted private network, use `npm run dev -- --host 0.0.0.0` (or the same override with `preview`), then stop the server when finished. Do not expose either server to the public internet.
+
 GitHub Pages publishes `dist/` on pushes to `main`. Keep `public/CNAME` in place. The Sites copy uses the same validated static output and `.openai/hosting.json`.
 
 ## Design and behavior
