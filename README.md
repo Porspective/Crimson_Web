@@ -29,3 +29,7 @@ The September 2026 redesign reflects the company’s current free-first service 
 Founder facts were checked against the current company candidate ledger. Mowday is clearly described as in development. AI-assisted project work is attributed accurately. Public case studies link to existing projects and do not imply a paid engagement or client endorsement.
 
 Do not publish private company plans, application records, account credentials, or personal addresses in this repository.
+
+## Homepage (since 2026-12-09)
+
+The live homepage is `public/index.html`, a single self-contained file built in the separate `crimson-web-3d` project (`site/build.py`). GitHub Pages now publishes the `public/` folder as is; there is no build step. The older React homepage (`index.html`, `src/`) is kept for reference and is no longer deployed.
