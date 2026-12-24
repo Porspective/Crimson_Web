@@ -1,6 +1,6 @@
 # Crimson Web
 
-The public website for Crimson Web and Porter Robertson: business services, selected work, founder background, and an employer introduction.
+I’m [Porter Robertson](https://porspective.github.io/Porspective/), founder of [Crimson Web](https://crimson-web.com/) in Norman, Oklahoma. I build [websites for service businesses](https://crimson-web.com/service-websites/), [scheduling software](https://crimson-web.com/scheduling/) and [workflow automation](https://crimson-web.com/ai-automation/). Try the [shared inbox lab](https://crimson-web.com/ai-automation/lab.html) with fictional messages.
 
 Production: https://crimson-web.com/
 
@@ -12,7 +12,7 @@ Production: https://crimson-web.com/
 
 Dev and preview listen on `127.0.0.1` by default. For an intentional test on a trusted private network, use `npm run dev -- --host 0.0.0.0` (or the same override with `preview`), then stop the server when finished. Do not expose either server to the public internet.
 
-GitHub Pages publishes `dist/` on pushes to `main`. Keep `public/CNAME` in place. The Sites copy uses the same validated static output and `.openai/hosting.json`.
+GitHub Pages publishes `public/` directly on pushes to `main`. The React preview is separate. Keep `public/CNAME` in place. The Sites copy uses the same validated static output and `.openai/hosting.json`.
 
 ## Design and behavior
 

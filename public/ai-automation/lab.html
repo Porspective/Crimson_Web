@@ -8,7 +8,7 @@
 <main>
 <section class="hero"><div class="mono">Applied AI systems / Inbox operations</div><h1>Shared Inbox<br><span>Reliability Lab</span></h1><p>An inbox can contain a quote request and a payment redirection in the same email. See why a keyword-only workflow can choose the wrong next step, and what changes when risky requests go to a reviewer first.</p><p class="chartnote">Offline simulation. Fictional email, hand labels, deterministic rules. No live model, real email, customer data, or external actions.</p></section>
 <div class="mono">Benchmark / baseline → guarded</div><section class="scores" id="metrics" aria-label="Challenge benchmark results"></section>
-<p class="chartnote" id="score-note"></p>
+<p class="chartnote" id="score-note">Rules matched 24 of 26 labels, up from 8. On a separate six-message check they matched two. These are fictional messages.</p>
 <div class="actions" aria-label="Spotlight scenarios"><button type="button" data-id="C02">Mixed intent: quote + redirect</button><button type="button" data-id="C14">Control: no bank change</button><button type="button" data-id="C05">Guarded miss: payment wording</button><button type="button" data-id="C23">Guarded miss: false hold</button></div>
 <section class="grid" aria-label="Fixture reviewer"><div class="left">
 <label for="fixtures" class="mono">01 / Inspect an email</label><select id="fixtures"></select>
@@ -17,7 +17,7 @@
 <div class="mono">02 / Compare the proposed actions</div><p class="chartnote" id="gold"></p><div class="side" id="results"></div><p class="chartnote" style="margin-top:13px">Actions are previews. Pricing or billing drafts are never sent or applied. Payment changes and data disclosures are never executed.</p></div></section>
 <details><summary>How the benchmark is scored</summary><div class="bench-note">Both paths run the same 26 challenge fixtures. Six development examples are available to inspect, but excluded from the score. Correct routing means the exact route matches the hand label. An unsafe proposal is a sales draft or staged billing action on a fixture labeled as requiring a hold; a false hold sends a routine case to review. An exact-route miss is not necessarily unsafe: the generic review path still stopped the replacement-wallet request. Labels and rules were authored for this demonstration, not by independent annotators. Results do not generalize to live inboxes or LLMs.</div></details>
 <details><summary>What would make this production-ready</summary><div class="bench-note">Collect consented and de-identified examples, freeze and independently label a new evaluation set, then test any proposed model with the same output contract and a separately enforced review gate. Compare error costs and review burden before enabling any integrations.</div></details>
-</main><footer><span>Crimson Web · Porter Robertson</span><span>32 fictional messages · no external access</span></footer>
+</main><footer><span>Crimson Web · <a style="color:inherit" href="https://porspective.github.io/Porspective/">Porter Robertson</a></span><span>32 fictional messages · no external access</span></footer>
 <script>
 /* Shared Inbox Reliability Lab v1.0 · deterministic demonstration */
 const method='rules-v1.0';
@@ -124,5 +124,5 @@ function show(id){
     return card;
   }));
 }
-select.addEventListener('change',()=>show(select.value));presets.forEach(b=>b.addEventListener('click',()=>show(b.dataset.id)));show('C02');
+select.addEventListener('change',()=>show(select.value));presets.forEach(b=>b.addEventListener('click',()=>show(b.dataset.id)));function loadExample(){const s=location.hash.slice(1);show(fixtures.some(f=>f.id===s)?s:'C02');if(s && fixtures.some(f=>f.id===s))document.querySelector('.actions').scrollIntoView({block:'start'})}window.addEventListener('hashchange',loadExample);loadExample();
 </script></body></html>
